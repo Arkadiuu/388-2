@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    height: 100vh;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+.container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+.box, .box2, .box3, .box4 {
+    position: absolute;
+    transition: all 1s ease-in-out; 
+    cursor: pointer;
+}
+
+
+.box { 
+    width: 250px;
+    height: 60px;
+}
+
+.box2 { 
+    width: 250px;
+    height: 60px;
+        margin-top: 170px;
+}
+
+.box3 { 
+    width: 250px;
+    height: 60px;
+    margin-top: 85px;
+}
+
+ .box4 { 
+    width: 250px;
+    height: 60px;
+    margin-top: 255px;
+}
+
+
+
+
+.box { background-color: red; z-index: 1; }     
+.box2 { background-color: green; z-index: 1; }  
+.box3 { background-color: blue; z-index: 1; }  
+.box4 { background-color: yellow; z-index: 2; } 
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="box"></div>
+    <div class="box2"></div>
+    <div class="box3"></div>
+    <div class="box4"></div>
+</div>
+
+<script>
+const boxes = document.querySelectorAll('.box, .box2, .box3, .box4');
+const container = document.querySelector('.container');
+let moved = false;
+
+boxes.forEach(box => {
+    box.addEventListener('click', () => {
+        let centerX = container.clientWidth / 2;
+        let centerY = container.clientHeight / 2;
+
+        if (!moved) {
+            
+
+            document.querySelector('.box4').style.transform = `translate(${centerX +355}px, ${centerY - 355}px)`; 
+            
+
+            document.querySelector('.box').style.transform = `translate(${centerX +355}px, ${centerY + 210}px)`; 
+
+
+            const box2 = document.querySelector('.box2');
+            box2.style.transform = `translate(${centerX + 600}px, ${centerY - 210}px)`; 
+            box2.style.width = '60px';
+            box2.style.height = '250px';
+
+
+            const box3 = document.querySelector('.box3');
+            box3.style.transform = `translate(${centerX - -301}px, ${centerY - 125}px)`; 
+            box3.style.width = '60px';
+            box3.style.height = '250px';
+        } else {
+        
+
+            document.querySelector('.box').style.transform = "translate(0, 0)";
+            document.querySelector('.box4').style.transform = "translate(0, 0)";
+            
+            const box2 = document.querySelector('.box2');
+            box2.style.transform = "translate(0, 0)";
+            box2.style.width = '250px';
+            box2.style.height = '60px';
+            
+            const box3 = document.querySelector('.box3');
+            box3.style.transform = "translate(0, 0)";
+            box3.style.width = '250px';
+            box3.style.height = '60px';
+        }
+
+        moved = !moved;
+    });
+});
+</script>
+</body>
+</html>
+
+
